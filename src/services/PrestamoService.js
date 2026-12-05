@@ -4,6 +4,7 @@ const prestamos = require('../repositories/PrestamoRepository');
 const { ErrorApp } = require('../errores');
 
 const DIAS_PRESTAMO = 14;
+const MAX_PRESTAMOS = 3;
 
 function estadoDe(p, ahora = new Date()) {
   if (p.fecha_devolucion) return 'Devuelto';
@@ -12,6 +13,10 @@ function estadoDe(p, ahora = new Date()) {
 
 function solicitar(usuario, libroId, ahora = new Date()) {
   if (!libros.buscarPorId(libroId)) throw new ErrorApp(404, 'Libro no encontrado');
+  
+  const activos = prestamos.listarDeUsuario(usuario.id).filter((p) => !p.fecha_devolucion).length;
+  if (activos >= MAX_PRESTAMOS) throw new ErrorApp(409, `Solo puedes tener ${MAX_PRESTAMOS} préstamos activos`);
+  
   const ejemplar = ejemplares.disponibleDe(libroId);
   if (!ejemplar) throw new ErrorApp(409, 'Libro no disponible');
   const limite = new Date(ahora.getTime() + DIAS_PRESTAMO * 86400000);
