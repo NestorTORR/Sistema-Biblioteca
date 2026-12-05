@@ -1,0 +1,10 @@
+services:
+  biblioteca:
+    build: .
+    ports: ["3000:3000"]
+    environment:
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-Admin123*}
+    volumes: ["datos:/app/data"]
+    restart: unless-stopped
+volumes:
+  datos:

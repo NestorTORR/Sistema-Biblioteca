@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestión de Biblioteca</title>
+  <link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+  <header><h1>Gestión de Biblioteca</h1><span id="quien"></span><button id="salir" hidden>Cerrar sesión</button></header>
+  <p id="mensaje" role="status"></p>
+  <main>
+    <form id="login">
+      <h2>Iniciar sesión</h2>
+      <input name="usuario" placeholder="Usuario" required>
+      <input name="password" type="password" placeholder="Contraseña" required>
+      <button>Ingresar</button>
+    </form>
+    <div id="panel" hidden>
+      <section>
+        <h2>Catálogo</h2>
+        <input id="buscar" placeholder="Buscar por título, autor o categoría">
+        <table id="libros"></table>
+      </section>
+      <section><h2>Préstamos</h2><table id="prestamos"></table></section>
+      <section id="admin" hidden>
+        <h2>Reportes</h2><p id="reporte"></p>
+        <h2>Nuevo libro</h2>
+        <form id="nuevoLibro">
+          <input name="titulo" placeholder="Título" required>
+          <input name="autor" placeholder="Autor" required>
+          <input name="categoria" placeholder="Categoría" required>
+          <input name="isbn" placeholder="ISBN" required>
+          <input name="cantidad" type="number" min="1" max="100" value="1">
+          <button>Registrar</button>
+        </form>
+        <h2>Usuarios</h2>
+        <form id="nuevoUsuario">
+          <input name="nombre" placeholder="Nombre" required>
+          <input name="usuario" placeholder="Usuario" required>
+          <input name="password" type="password" placeholder="Contraseña (mín. 8)" required>
+          <select name="rol"><option>Estudiante</option><option>Docente</option><option>Administrador</option></select>
+          <button>Registrar</button>
+        </form>
+        <table id="usuarios"></table>
+      </section>
+    </div>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

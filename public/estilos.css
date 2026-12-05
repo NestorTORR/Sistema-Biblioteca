@@ -1,0 +1,13 @@
+body { font-family: system-ui, sans-serif; margin: 0; background: #f4f5f7; color: #1f2933; }
+header { display: flex; gap: 1rem; align-items: center; padding: .5rem 1.5rem; background: #1e3a5f; color: #fff; }
+header h1 { font-size: 1.2rem; margin-right: auto; }
+main { max-width: 60rem; margin: auto; padding: 1rem; }
+#mensaje { text-align: center; font-weight: 600; min-height: 1.2em; }
+section, #login { background: #fff; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; overflow-x: auto; }
+#login { display: flex; flex-direction: column; gap: .6rem; max-width: 20rem; margin: auto; }
+#login[hidden] { display: none; }
+input, select, button { padding: .5rem; margin: .15rem; }
+button { background: #1e3a5f; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+button[hidden] { display: none; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: .4rem; border-bottom: 1px solid #ddd; }
