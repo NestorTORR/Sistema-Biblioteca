@@ -7,45 +7,72 @@
   <link rel="stylesheet" href="/estilos.css">
 </head>
 <body>
-  <header><h1>Gestión de Biblioteca</h1><span id="quien"></span><button id="salir" hidden>Cerrar sesión</button></header>
-  <p id="mensaje" role="status"></p>
-  <main>
+  <div id="acceso">
+    <div class="portada">
+      <p class="marca">Biblioteca Universitaria</p>
+      <h1>Tu próxima lectura ya está en el estante.</h1>
+      <div class="lomos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
     <form id="login">
       <h2>Iniciar sesión</h2>
-      <input name="usuario" placeholder="Usuario" required>
-      <input name="password" type="password" placeholder="Contraseña" required>
-      <button>Ingresar</button>
+      <label>Usuario<input name="usuario" autocomplete="username" required></label>
+      <label>Contraseña<input name="password" type="password" autocomplete="current-password" required></label>
+      <label class="ver"><input type="checkbox" id="verClave"> Mostrar contraseña</label>
+      <button class="principal">Ingresar</button>
     </form>
-    <div id="panel" hidden>
-      <section>
+  </div>
+
+  <div id="panel" hidden>
+    <header>
+      <p class="marca">Biblioteca</p>
+      <nav>
+        <button data-vista="catalogo">Catálogo</button>
+        <button data-vista="prestamosVista">Préstamos <span id="contador"></span></button>
+        <button data-vista="gestion" class="solo-admin">Administración</button>
+      </nav>
+      <span id="quien"></span>
+      <button id="salir">Cerrar sesión</button>
+    </header>
+    <main>
+      <section id="catalogo" class="vista">
         <h2>Catálogo</h2>
-        <input id="buscar" placeholder="Buscar por título, autor o categoría">
-        <table id="libros"></table>
+        <input id="buscar" type="search" placeholder="Busca por título, autor o categoría  ( / )" aria-label="Buscar libros">
+        <div id="filtros" class="chips"></div>
+        <div id="libros" class="estante"></div>
       </section>
-      <section><h2>Préstamos</h2><table id="prestamos"></table></section>
-      <section id="admin" hidden>
-        <h2>Reportes</h2><p id="reporte"></p>
-        <h2>Nuevo libro</h2>
-        <form id="nuevoLibro">
-          <input name="titulo" placeholder="Título" required>
-          <input name="autor" placeholder="Autor" required>
-          <input name="categoria" placeholder="Categoría" required>
-          <input name="isbn" placeholder="ISBN" required>
-          <input name="cantidad" type="number" min="1" max="100" value="1">
-          <button>Registrar</button>
-        </form>
-        <h2>Usuarios</h2>
-        <form id="nuevoUsuario">
-          <input name="nombre" placeholder="Nombre" required>
-          <input name="usuario" placeholder="Usuario" required>
-          <input name="password" type="password" placeholder="Contraseña (mín. 8)" required>
-          <select name="rol"><option>Estudiante</option><option>Docente</option><option>Administrador</option></select>
-          <button>Registrar</button>
-        </form>
-        <table id="usuarios"></table>
+      <section id="prestamosVista" class="vista">
+        <h2>Préstamos</h2>
+        <div id="estados" class="chips"></div>
+        <div id="prestamos" class="lista"></div>
       </section>
-    </div>
-  </main>
+      <section id="gestion" class="vista">
+        <h2>Resumen</h2>
+        <div id="reporte" class="cifras"></div>
+        <div class="columnas">
+          <form id="nuevoLibro" class="caja">
+            <h3>Nuevo libro</h3>
+            <label>Título<input name="titulo" required></label>
+            <label>Autor<input name="autor" required></label>
+            <label>Categoría<input name="categoria" required></label>
+            <label>ISBN<input name="isbn" required></label>
+            <label>Ejemplares<input name="cantidad" type="number" min="1" max="100" value="1" required></label>
+            <button class="principal">Registrar libro</button>
+          </form>
+          <form id="nuevoUsuario" class="caja">
+            <h3>Nuevo usuario</h3>
+            <label>Nombre<input name="nombre" required></label>
+            <label>Usuario<input name="usuario" autocomplete="off" required></label>
+            <label>Contraseña (mínimo 8)<input name="password" type="password" minlength="8" autocomplete="new-password" required></label>
+            <label>Rol<select name="rol"><option>Estudiante</option><option>Docente</option><option>Administrador</option></select></label>
+            <button class="principal">Registrar usuario</button>
+          </form>
+        </div>
+        <h3>Usuarios registrados</h3>
+        <div id="usuarios" class="lista"></div>
+      </section>
+    </main>
+  </div>
+  <p id="mensaje" role="status" aria-live="polite"></p>
   <script src="/app.js"></script>
 </body>
 </html>
